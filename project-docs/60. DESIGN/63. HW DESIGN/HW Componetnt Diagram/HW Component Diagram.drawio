@@ -1,0 +1,446 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" pages="2">
+  <diagram name="Trang-1" id="PEWqhU_i97oAvTqCtrqp">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="3300" pageHeight="4681" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-1" connectable="0" parent="1" style="group;fontStyle=1;fontSize=29;fillColor=none;strokeWidth=4;" value="" vertex="1">
+          <mxGeometry height="2180" width="3320" x="-1530" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-2" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=none;strokeColor=light-dark(#999999,#CCCCCC);fontColor=light-dark(#333333,#cccccc);verticalAlign=bottom;labelBackgroundColor=none;fontStyle=1;dashed=1;dashPattern=8 8;perimeterSpacing=0;fontSize=29;" value="Ngoại vi SBC - HMI &amp; Network" vertex="1">
+          <mxGeometry height="580.6138613861385" width="1673.7442502299905" x="30.00133394664209" y="1609.9961386138611" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-3" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=none;strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);dashed=1;dashPattern=8 8;verticalAlign=bottom;fontStyle=1;fontSize=29;" value="Ngoại vi MCU - Actuators" vertex="1">
+          <mxGeometry height="660.4752475247525" width="1588.2244710211592" x="1731.7755289788406" y="1163.3861386138612" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-4" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=none;strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);dashed=1;dashPattern=8 8;fontStyle=1;fontSize=29;verticalAlign=top;" value="Cụm Xử Lý Trung Tâm" vertex="1">
+          <mxGeometry height="606.5148514851485" width="1285.8509659613615" x="152.7138914443422" y="833.1485148514851" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-5" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Cụm Nguồn &amp; Cấp Áp" vertex="1">
+          <mxGeometry height="673.4257425742574" width="3129.107635694572" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-6" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Nguồn chính 12V/24V" vertex="1">
+          <mxGeometry height="116.55445544554455" width="328.3348666053358" x="1316.3937442502297" y="53.96039603960396" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-7" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Buck Converter Hạ áp 5V" vertex="1">
+          <mxGeometry height="116.55445544554455" width="364.9862005519779" x="1298.0680772769088" y="278.43564356435644" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-8" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="LDO Regulator Hạ áp 3.3V" vertex="1">
+          <mxGeometry height="116.55445544554455" width="375.67617295308185" x="864.3606255749769" y="502.9108910891089" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-9" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="MCU Xử lý thời gian thực" vertex="1">
+          <mxGeometry height="116.55445544554455" width="366.51333946642126" x="868.9420423183072" y="887.1089108910891" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-10" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="SBC Linux Xử lý ứng dụng &amp; Mạng" vertex="1">
+          <mxGeometry height="168.35643564356434" width="397.0561177552898" x="597.111315547378" y="1217.3465346534651" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-11" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="IC MAX-232" vertex="1">
+          <mxGeometry height="116.55445544554455" width="213.7994480220791" x="1843.2566697332104" y="1243.2475247524753" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-12" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Module Relay Cách ly quang" vertex="1">
+          <mxGeometry height="116.55445544554455" width="395.5289788408463" x="2399.135234590616" y="1243.2475247524753" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-13" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Mạch phát Hồng ngoại" vertex="1">
+          <mxGeometry height="116.55445544554455" width="337.4977000919963" x="2930.579576816927" y="1243.2475247524753" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-14" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Máy chiếu - Projector" vertex="1">
+          <mxGeometry height="116.55445544554455" width="326.80772769089236" x="1785.2253909843605" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-15" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Động cơ rèm/màn chiếu" vertex="1">
+          <mxGeometry height="116.55445544554455" width="358.8776448942042" x="2188.390064397424" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-16" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Đèn phòng" vertex="1">
+          <mxGeometry height="116.55445544554455" width="206.16375344986199" x="2623.624655013799" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-17" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Máy lạnh - AC" vertex="1">
+          <mxGeometry height="116.55445544554455" width="241.2879484820607" x="2977.920883164673" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-18" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Màn hình cảm ứng" vertex="1">
+          <mxGeometry height="116.55445544554455" width="293.21067157313706" x="113.00827966881324" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-19" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Đầu đọc thẻ RFID" vertex="1">
+          <mxGeometry height="116.55445544554455" width="284.04783808647653" x="482.5758969641214" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-20" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="LED Trạng thái" vertex="1">
+          <mxGeometry height="116.55445544554455" width="250.45078196872123" x="896.4305427782889" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-21" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Ethernet Switch" vertex="1">
+          <mxGeometry height="116.55445544554455" width="265.72217111315547" x="1223.238270469181" y="1653.3465346534654" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-22" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Server / Web Dashboard" vertex="1">
+          <mxGeometry height="116.55445544554455" width="355.8233670653173" x="649.0340386384544" y="1983.5841584158416" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-23" parent="kHwhOJDAuR4MrSbWLnm6-1" style="whiteSpace=wrap;strokeWidth=4;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=29;" value="Admin PC" vertex="1">
+          <mxGeometry height="116.55445544554455" width="195.47378104875804" x="1350.0034406623734" y="1983.5841584158416" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-24" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-6" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-25" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-7" style="startArrow=none;endArrow=block;exitX=0;exitY=0.75;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-26" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-9" style="startArrow=block;endArrow=block;exitX=0.42;exitY=1;entryX=0.78;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-10" value="Giao tiếp UART">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-27" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-9" style="startArrow=block;endArrow=block;exitX=0.58;exitY=1;entryX=0;entryY=0.35;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-11" value="UART">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="1004" />
+              <mxPoint x="1100" y="1284" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-28" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-11" style="curved=1;startArrow=block;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-14" value="RS232">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-29" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-9" style="startArrow=none;endArrow=block;exitX=0.68;exitY=1;entryX=0;entryY=0.33;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-12" value="GPIO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1118" y="1060" />
+              <mxPoint x="2340" y="1060" />
+              <mxPoint x="2340" y="1282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-30" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-12" style="startArrow=none;endArrow=block;exitX=0.26;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-15" value="Đóng ngắt 220V">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-31" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-12" style="startArrow=none;endArrow=block;exitX=0.64;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-16" value="Đóng ngắt 220V">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-32" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-9" style="startArrow=none;endArrow=block;exitX=0.83;exitY=1;entryX=0;entryY=0.39;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-13" value="PWM / Timer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1173" y="1030" />
+              <mxPoint x="2870" y="1030" />
+              <mxPoint x="2870" y="1289" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-33" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-13" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-17" value="Tín hiệu hồng ngoại">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-34" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" style="startArrow=none;endArrow=block;entryX=0.72;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-18" value="HDMI Hình ảnh">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="609" y="1430" />
+              <mxPoint x="324" y="1430" />
+            </Array>
+            <mxPoint x="609" y="1386" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-35" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-10" style="startArrow=block;endArrow=block;exitX=0;exitY=0.84;entryX=0.34;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-18" value="USB Cảm ứng">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="1359" />
+              <mxPoint x="210" y="1653" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-36" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-10" style="startArrow=block;endArrow=block;exitX=0.25;exitY=1;entryX=0.75;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;entryDx=0;entryDy=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-19" value="SPI / USB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-37" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-10" style="startArrow=none;endArrow=block;exitX=0.914;exitY=1.014;entryX=0.25;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;exitDx=0;exitDy=0;exitPerimeter=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-20" value="GPIO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-38" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-10" style="startArrow=block;endArrow=block;exitX=1;exitY=0.79;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-21" value="LAN / RJ45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-39" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-21" style="startArrow=block;endArrow=block;exitX=0.25;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-22" value="Internet">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1290" y="1890" />
+              <mxPoint x="827" y="1890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-40" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-21" style="startArrow=none;endArrow=block;exitX=0.85;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-23" value="Wake-on-LAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-41" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-7" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0;exitY=0.25;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;fontStyle=1;strokeWidth=4;" value="5V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="308" />
+              <mxPoint x="480" y="1270" />
+            </Array>
+            <mxPoint x="597" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-42" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-7" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=1;exitY=0.25;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-12" value="5V Power">
+          <mxGeometry relative="1" x="-0.2019" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-43" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-7" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=1;exitY=0.75;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-11" value="5V Power">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-44" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-8" style="curved=1;dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-9" value="3.3V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-45" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-8" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0;exitY=0.68;entryX=0.27;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-19" value="3.3V Power">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kHwhOJDAuR4MrSbWLnm6-46" edge="1" parent="kHwhOJDAuR4MrSbWLnm6-1" source="kHwhOJDAuR4MrSbWLnm6-8" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=1;exitY=0.59;entryX=0.5;entryY=0;rounded=0;fontSize=29;startSize=8;endSize=8;edgeStyle=orthogonalEdgeStyle;fontStyle=1;strokeWidth=4;" target="kHwhOJDAuR4MrSbWLnm6-13" value="3.3V Power">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="QIbmLjzZRdybRe32IJ-Y" name="Trang-2">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-1" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=27;verticalAlign=top;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Ranh giới Thiết bị PCD - System Boundary" vertex="1">
+          <mxGeometry height="1150" width="2620" x="104" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p7NOmDqdw4rC7juoEIwO-126" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;dashPattern=8 8;opacity=50;verticalAlign=top;fontStyle=1;fontSize=16;" value="Khu vực Công suất - Cách ly 220V" vertex="1">
+          <mxGeometry height="128" width="296" x="177.5" y="1423" as="geometry" />
+        </mxCell>
+        <mxCell id="p7NOmDqdw4rC7juoEIwO-125" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=light-dark(#333333,#cccccc);dashed=1;dashPattern=8 8;fontStyle=1;verticalAlign=top;fontSize=22;opacity=50;" value="Cụm Nguồn (Power Unit)" vertex="1">
+          <mxGeometry height="385" width="550" x="1146" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p7NOmDqdw4rC7juoEIwO-124" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#FF7D4D;strokeColor=#6D1F00;fontColor=#000000;dashed=1;dashPattern=8 8;fontSize=22;fontStyle=1;verticalAlign=top;opacity=60;" value="Khu vực Trung tâm - MCU và SBC" vertex="1">
+          <mxGeometry height="281" width="1264" x="1120" y="1188.5" as="geometry" />
+        </mxCell>
+        <mxCell id="p7NOmDqdw4rC7juoEIwO-86" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=20;verticalAlign=bottom;dashed=1;dashPattern=12 12;" value="Khu vực cổng cắm IO" vertex="1">
+          <mxGeometry height="160" width="1266" x="731" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-5" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value="Server / Web Dashboard" vertex="1">
+          <mxGeometry height="78" width="260" x="2788" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-6" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value="Admin PC" vertex="1">
+          <mxGeometry height="54" width="154" x="3098" y="892" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-7" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value="Máy chiếu (External)" vertex="1">
+          <mxGeometry height="54" width="235" x="732.5" y="1812" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-8" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value="Động cơ rèm/màn (External)" vertex="1">
+          <mxGeometry height="78" width="260" x="150" y="1798" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-9" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value=" Đèn phòng (External)" vertex="1">
+          <mxGeometry height="54" width="238" x="434" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-10" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);fontStyle=1;fontSize=18;" value="Máy lạnh (External)" vertex="1">
+          <mxGeometry height="54" width="227" x="980" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-11" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=18;" value="Nguồn chính 12V/24V" vertex="1">
+          <mxGeometry height="54" width="215" x="1307" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-12" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;fillColor=#fff2cc;strokeColor=#d6b656;" value="Buck Converter Hạ áp 5V" vertex="1">
+          <mxGeometry height="54" width="239" x="1295" y="858" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-13" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;fillColor=#fff2cc;strokeColor=#d6b656;" value="LDO Regulator Hạ áp 3.3V" vertex="1">
+          <mxGeometry height="54" width="246" x="1291.5" y="958" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-14" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=18;" value="MCU Xử lý thời gian thực" vertex="1">
+          <mxGeometry height="54" width="240" x="1294" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-15" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=18;" value="SBC Linux Xử lý ứng dụng &amp; Mạng" vertex="1">
+          <mxGeometry height="78" width="260" x="1997" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-16" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;" value="IC MAX-232" vertex="1">
+          <mxGeometry height="54" width="140" x="780" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-17" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;fillColor=#f8cecc;strokeColor=#b85450;" value="Module Relay Cách ly" vertex="1">
+          <mxGeometry height="54" width="211" x="220" y="1460" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-18" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;" value="Mạch phát Hồng ngoại" vertex="1">
+          <mxGeometry height="54" width="221" x="983" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-19" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;" value="Màn hình cảm ứng" vertex="1">
+          <mxGeometry height="54" width="192" x="1291.5" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-20" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;" value="Đầu đọc thẻ RFID" vertex="1">
+          <mxGeometry height="54" width="186" x="1563.5" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-21" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontStyle=1;fontSize=18;" value="LED Trạng thái" vertex="1">
+          <mxGeometry height="54" width="164" x="1799.5" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-23" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-11" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;" target="X8MRD-bdGKvxQfBVW7ky-12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-24" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-12" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;" target="X8MRD-bdGKvxQfBVW7ky-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-25" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-14" style="startArrow=block;endArrow=block;exitX=1;exitY=0.69;entryX=0;entryY=0.5;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-15" value="Giao tiếp UART">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1766" y="1327" />
+              <mxPoint x="1967" y="1329" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-26" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-14" style="startArrow=block;endArrow=block;exitX=0;exitY=0.5;entryX=0.75;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="X8MRD-bdGKvxQfBVW7ky-16" value="UART">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="1317" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-27" edge="1" parent="1" style="startArrow=none;endArrow=block;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-17" value="GPIO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="1344" />
+              <mxPoint x="1330" y="1487" />
+            </Array>
+            <mxPoint x="1330" y="1344" as="sourcePoint" />
+            <mxPoint x="326" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-28" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-14" style="startArrow=none;endArrow=block;exitX=0.77;exitY=1;entryX=0.82;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;" target="X8MRD-bdGKvxQfBVW7ky-18" value="PWM / Timer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1479" y="1420" />
+              <mxPoint x="1164" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-29" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=none;endArrow=block;entryX=0.876;entryY=0.006;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;entryPerimeter=0;" target="X8MRD-bdGKvxQfBVW7ky-19" value="HDMI Hình ảnh">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2036" y="1400" />
+              <mxPoint x="1910" y="1400" />
+              <mxPoint x="1910" y="1494" />
+              <mxPoint x="1460" y="1494" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-30" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=block;endArrow=block;exitX=0;exitY=0.78;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryX=0.32;entryY=-0.056;entryDx=0;entryDy=0;entryPerimeter=0;" target="X8MRD-bdGKvxQfBVW7ky-19" value="USB Cảm ứng">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="1351" />
+              <mxPoint x="1880" y="1460" />
+              <mxPoint x="1353" y="1460" />
+            </Array>
+            <mxPoint x="1388" y="1620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-31" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=block;endArrow=block;exitX=0.32;exitY=1;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-20" value="SPI / USB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2080" y="1430" />
+              <mxPoint x="1930" y="1430" />
+              <mxPoint x="1930" y="1520" />
+              <mxPoint x="1657" y="1520" />
+            </Array>
+            <mxPoint x="2080" y="1620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-32" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=none;endArrow=block;exitX=0.6;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;" target="X8MRD-bdGKvxQfBVW7ky-21" value="GPIO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2153" y="1550" />
+              <mxPoint x="1882" y="1550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-33" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=block;endArrow=block;exitX=0.75;exitY=1;entryX=0.5;entryY=1;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="X8MRD-bdGKvxQfBVW7ky-6" value="Cáp mạng RJ45">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2192" y="1440" />
+              <mxPoint x="3175" y="1440" />
+            </Array>
+            <mxPoint x="2518" y="1620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-34" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-12" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=1;exitY=0.69;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-15" value="5V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2127" y="895" />
+            </Array>
+            <mxPoint x="2077" y="1421" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-35" edge="1" parent="1" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;entryX=0;entryY=0.5;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-17" value="5V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="880" />
+              <mxPoint x="760" y="880" />
+              <mxPoint x="760" y="1160" />
+              <mxPoint x="190" y="1160" />
+              <mxPoint x="190" y="1487" />
+            </Array>
+            <mxPoint x="1295" y="885" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-36" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-12" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0;exitY=0.68;entryX=0.31;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;" target="X8MRD-bdGKvxQfBVW7ky-16" value="5V Power">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-37" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-13" style="curved=1;dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;" target="X8MRD-bdGKvxQfBVW7ky-14" value="3.3V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-38" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-13" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=1;exitY=0.63;entryX=0.5;entryY=1;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-20" value="3.3V Power">
+          <mxGeometry relative="1" x="-0.7338" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2637" y="992" />
+              <mxPoint x="2637" y="1700" />
+              <mxPoint x="1657" y="1700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-39" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-13" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0;exitY=0.5;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="X8MRD-bdGKvxQfBVW7ky-18" value="3.3V Power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1093" y="985" />
+            </Array>
+            <mxPoint x="1080" y="1620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-40" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-16" style="curved=1;startArrow=block;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;" target="X8MRD-bdGKvxQfBVW7ky-7" value="Cáp RS232">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-41" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-17" style="startArrow=none;endArrow=block;exitX=0.25;exitY=1;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;" value="Dây điện 220V">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="1514" />
+              <mxPoint x="270" y="1798" />
+            </Array>
+            <mxPoint x="270" y="1798" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-42" edge="1" parent="1" style="startArrow=none;endArrow=block;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;" target="X8MRD-bdGKvxQfBVW7ky-9" value="Dây điện 220V">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="1514" />
+              <mxPoint x="400" y="1662" />
+              <mxPoint x="553" y="1662" />
+            </Array>
+            <mxPoint x="400" y="1514" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X8MRD-bdGKvxQfBVW7ky-43" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-18" style="curved=1;dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;fontStyle=1;fontSize=18;" target="X8MRD-bdGKvxQfBVW7ky-10" value="Sóng Hồng ngoại">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7NOmDqdw4rC7juoEIwO-44" edge="1" parent="1" source="X8MRD-bdGKvxQfBVW7ky-15" style="startArrow=block;endArrow=block;entryX=0;entryY=0.5;rounded=0;fontStyle=1;fontSize=18;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="X8MRD-bdGKvxQfBVW7ky-5" value="Cáp mạng RJ45">
+          <mxGeometry relative="1" x="-0.1207" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2440" y="1348" />
+              <mxPoint x="2440" y="919" />
+            </Array>
+            <mxPoint x="2580" y="1689" as="sourcePoint" />
+            <mxPoint x="3142" y="1240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

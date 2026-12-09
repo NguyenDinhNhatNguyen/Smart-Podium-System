@@ -1,0 +1,26 @@
+.agents/
+PROJECT_CONTEXT.md
+.venv/
+venv/
+.vscode/
+**/build/
+**/.tutorial/
+**.save
+**/.qt/
+**/output/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node
+node_modules/
+
+# Environment
+.env
+*.env
+
+# Large files
+*.img.xz

@@ -1,0 +1,58 @@
+/* HMI TOUCHSCREEN OPTIMIZED */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: white; height: 100vh; overflow: hidden; 
+    font-size: 24px; /* Touch friendly */
+    -webkit-user-select: none; user-select: none;
+    touch-action: manipulation;
+}
+
+.hmi-screen { 
+    height: 100vh; display: none; flex-direction: column; 
+    position: relative; 
+}
+.hmi-screen.active { display: flex; }
+
+.hmi-header { 
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(20px);
+    padding: 20px 30px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+.hmi-title { font-size: 28px; font-weight: bold; }
+.hmi-status { background: #28a745; padding: 8px 16px; border-radius: 20px; font-size: 18px; }
+
+.hmi-content { flex: 1; padding: 40px; overflow-y: auto; display: flex; align-items: center; justify-content: center; }
+
+.hmi-btn { 
+    width: 280px; height: 120px; border: none; border-radius: 25px; 
+    font-size: 22px; font-weight: bold; color: white; margin: 20px;
+    transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.hmi-btn:active { transform: scale(0.95); }
+.hmi-btn-primary { background: linear-gradient(135deg, #4a90e2, #357abd); }
+.hmi-btn-success { background: linear-gradient(135deg, #28a745, #1e7e34); }
+.hmi-btn-danger { background: linear-gradient(135deg, #dc3545, #c82333); }
+.hmi-btn.active { background: linear-gradient(135deg, #28a745, #1e7e34) !important; box-shadow: 0 15px 40px rgba(40,167,69,0.4); }
+.hmi-btn.inactive { background: linear-gradient(135deg, #dc3545, #c82333) !important; box-shadow: 0 15px 40px rgba(220,53,69,0.4); }
+
+.hmi-card { 
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(25px);
+    border-radius: 30px; padding: 40px; border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4); min-width: 400px; max-width: 600px;
+}
+
+.hmi-input { 
+    width: 100%; height: 60px; padding: 0 20px; margin: 20px 0; 
+    border: none; border-radius: 15px; font-size: 20px; background: rgba(255,255,255,0.15);
+    color: white; backdrop-filter: blur(10px);
+}
+.hmi-input::placeholder { color: rgba(255,255,255,0.6); }
+
+.device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 900px; }
+.table-container { background: rgba(0,0,0,0.3); border-radius: 20px; padding: 20px; max-height: 400px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.delete-btn { background: #dc3545; border: none; color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
