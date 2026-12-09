@@ -1,5 +1,7 @@
 # SPS - Smart Podium System
 
+Course project for Computer Systems Engineering (CE410, Kỹ thuật hệ thống máy tính), University of Information Technology (UIT), VNU-HCM.
+
 SPS (Smart Podium System) is a smart lecture podium. It authenticates lecturers, controls the devices in a classroom, and lets the IT admin monitor and control each room remotely through the school's local server.
 
 The system is designed to work offline first: if the connection to the server is lost, the device at the podium still authenticates RFID cards and controls the classroom devices as usual.
