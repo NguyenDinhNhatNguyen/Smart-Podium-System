@@ -1,15 +1,15 @@
 # SPS - Smart Podium System
 
-SPS, viết tắt của Smart Podium System, là hệ thống bục giảng thông minh dùng để xác thực giảng viên, điều khiển thiết bị trong phòng học và cho phép IT Admin giám sát hoặc điều khiển từ xa qua server nội bộ của trường.
+SPS (Smart Podium System) is a smart lecture podium. It authenticates lecturers, controls the devices in a classroom, and lets the IT admin monitor and control each room remotely through the school's local server.
 
-Mục tiêu thiết kế là một hệ thống offline-first: khi mất kết nối tới server, thiết bị đặt tại bục giảng vẫn xác thực thẻ RFID và điều khiển các thiết bị trong phòng học bình thường.
+The system is designed to work offline first: if the connection to the server is lost, the device at the podium still authenticates RFID cards and controls the classroom devices as usual.
 
-## 1. Bức tranh tổng thể
+## 1. Overview
 
-Một phòng học có một PCD, tức Podium Control Device. PCD là hệ thống lai gồm Raspberry Pi chạy Linux và STM32 làm bộ điều khiển thời gian thực.
+Each classroom has one PCD (Podium Control Device). The PCD is a hybrid system: a Raspberry Pi running Linux, plus an STM32 as the real-time controller.
 
 ```text
-                         Local Server của trường
+                         School local server
               Docker: Node API + Web Dashboard + PostgreSQL + Mosquitto
                          | MQTT: telemetry/commands
                          | HTTP: OTA packages
@@ -20,7 +20,7 @@ Một phòng học có một PCD, tức Podium Control Device. PCD là hệ th�
 |  Raspberry Pi / Embedded Linux / Qt6                           |
 |  +----------------------------------------------------------+  |
 |  | appHmi                                                  |  |
-|  | Qt/QML kiosk UI trên màn hình cảm ứng                   |  |
+|  | Qt/QML kiosk UI on the touch screen                     |  |
 |  +----------------------------------------------------------+  |
 |              | D-Bus system bus                               |
 |  +-----------+------------+------------+------------+-------+  |
@@ -38,160 +38,162 @@ Một phòng học có một PCD, tức Podium Control Device. PCD là hệ th�
 | Parse UART frame, dispatch command, control relay, report state |
 +----------------------------------------------------------------+
                v
-    Đèn, rèm, màn chiếu, máy chiếu, điều hòa, máy tính trạm
+    Lights, curtains, projector screen, projector, air conditioner, lab PC
 ```
 
-### Giao diện hệ thống
+### User interfaces
 
-#### **Web Dashboard** – quản lý phòng học, thiết bị, giảng viên và OTA firmware
+#### **Web Dashboard**: manages rooms, devices, lecturers and OTA firmware
 ![Web Dashboard](docs/images/WebUi_RoomMgr.png)
 
-#### **HMI trên PCD** – màn hình cảm ứng cho giảng viên tại bục
-![HMI](docs/images/Hmi_ControlPanel.png) |
+#### **HMI on the PCD**: touch screen for the lecturer at the podium
+![HMI](docs/images/Hmi_ControlPanel.png)
 
-Các vai trò chính:
+The user interfaces are in Vietnamese, since the system is built for a Vietnamese university.
 
-| Thành phần | Chạy ở đâu | Vai trò |
+Main components:
+
+| Component | Runs on | Role |
 | --- | --- | --- |
-| SBC/Raspberry Pi | PCD | Chạy HMI, D-Bus services, mạng, OTA, dữ liệu cục bộ |
-| STM32 MCU | PCD | Điều khiển relay/cảm biến theo thời gian thực |
-| Local Server | Server trường | Quản lý phòng học, thiết bị, lecturer DB, MQTT, OTA |
-| Màn hình cảm ứng | PCD | Giao diện kiosk cho giảng viên |
-| RFID reader | Gắn vào Pi | Xác thực giảng viên tại biên |
+| SBC/Raspberry Pi | PCD | Runs the HMI, D-Bus services, networking, OTA and local data |
+| STM32 MCU | PCD | Real-time control of relays and sensors |
+| Local server | School server | Manages rooms, devices, lecturer DB, MQTT and OTA |
+| Touch screen | PCD | Kiosk interface for the lecturer |
+| RFID reader | Attached to the Pi | Authenticates lecturers at the edge |
 
-## 2. Tổ chức mã nguồn
+## 2. Source layout
 
-Chỉ liệt kê các nhánh tạo ra hoặc được đóng gói thành artifact chạy/deploy được:
+Only the folders that produce a runnable or deployable artifact are listed:
 
 ```text
 .
-|-- firmware/                         # Artifact: firmware STM32 MCU
+|-- firmware/                         # Artifact: STM32 MCU firmware
 |
-|-- linuxapp/                         # Artifact: runtime trên Raspberry Pi
+|-- linuxapp/                         # Artifact: Raspberry Pi runtime
 |   |-- src/apps/appHmi/              # Executable: appHmi
 |   |-- src/services/svcAuthentication/    # Executable: svcAuthentication
 |   |-- src/services/svcAutoEngine/    # Executable: svcAutoEngine
 |   |-- src/services/svcProtocolRouter/    # Executable: svcProtocolRouter
 |   |-- src/services/svcNetworkManager/    # Executable: svcNetworkManager
 |   |-- src/services/svcOtaManager/    # Executable: svcOtaManager
-|   |-- configs/buildroot/             # Artifact: image Linux nhúng cho SBC
+|   |-- configs/buildroot/             # Artifact: embedded Linux image for the SBC
 |
 |-- server/                            # Artifact: local server stack
 |   |-- Dockerfile                     # Docker image: sps-api
 |   |-- docker-compose.yml             # Containers: sps-api, sps-db, sps-mqtt
-|   |-- src/                           # Node.js API + MQTT worker trong sps-api
-|   |-- webdashboard/public/           # Dashboard static serve tại /
-|   |-- mosquitto/                     # Config broker MQTT cho container sps-mqtt
+|   |-- src/                           # Node.js API + MQTT worker inside sps-api
+|   |-- webdashboard/public/           # Static dashboard served at /
+|   |-- mosquitto/                     # MQTT broker config for the sps-mqtt container
 ```
 
-## 3. Kiến trúc phần mềm trên Raspberry Pi
+## 3. Software architecture on the Raspberry Pi
 
-`linuxapp/` là phần trung tâm của runtime. Hệ thống dùng kiến trúc đa tiến trình, mỗi service là một executable riêng, giao tiếp qua D-Bus system bus. Cách tách này giúp HMI không bị treo theo khi một service phần cứng hoặc mạng gặp lỗi.
+`linuxapp/` is the core of the runtime. It uses a multi-process architecture: each service is a separate executable, and they talk over the D-Bus system bus. With this split, the HMI does not freeze when a hardware or network service fails.
 
-| Process | D-Bus service | Target CMake | Trách nhiệm |
+| Process | D-Bus service | CMake target | Responsibility |
 | --- | --- | --- | --- |
-| `appHmi` | D-Bus client | `appHmi` | Render Qt/QML fullscreen kiosk, gọi service qua D-Bus |
-| `svcAuthentication` | `com.sps.auth` | `svcAuthentication` | Đọc RFID, xác thực lecturer, phát trạng thái khóa/mở |
-| `svcAutoEngine` | `com.sps.engine` | `svcAutoEngine` | Chạy scenario, điều phối lệnh thiết bị qua router |
-| `svcProtocolRouter` | `com.sps.router` | `svcProtocolRouter` | Đóng gói/parse UART frame, retry, cache trạng thái thiết bị, OTA chunk |
+| `appHmi` | D-Bus client | `appHmi` | Renders the fullscreen Qt/QML kiosk and calls services over D-Bus |
+| `svcAuthentication` | `com.sps.auth` | `svcAuthentication` | Reads RFID, authenticates lecturers, publishes lock/unlock state |
+| `svcAutoEngine` | `com.sps.engine` | `svcAutoEngine` | Runs scenarios and sends device commands through the router |
+| `svcProtocolRouter` | `com.sps.router` | `svcProtocolRouter` | Builds/parses UART frames, retries, caches device state, sends OTA chunks |
 | `svcNetworkManager` | `com.sps.netmgr` | `svcNetworkManager` | MQTT pub/sub, heartbeat, network status, Wake-on-LAN |
-| `svcOtaManager` | `com.sps.otamanager` | `svcOtaManager` | Tải gói OTA, verify checksum, flash MCU qua router, cập nhật binary service |
+| `svcOtaManager` | `com.sps.otamanager` | `svcOtaManager` | Downloads OTA packages, verifies checksums, flashes the MCU through the router, updates service binaries |
 
-Các file nền dùng chung:
+Shared base files:
 
-| File | Ý nghĩa |
+| File | Purpose |
 | --- | --- |
-| `linuxapp/src/common/sps_service_base.*` | Base class đăng ký service/object lên D-Bus và quản lý lifecycle |
-| `linuxapp/src/common/sps_constants.h` | Tên service/path/interface, UART constants, OTA constants |
-| `linuxapp/src/common/sps_device_models.h` | Model `Device`, `Room`, `Lecturer`, `Scenario`, `UartFrame`, `MqttMessage` |
-| `linuxapp/src/common/sps_logger.h` | Logger singleton ghi log theo component |
-| `linuxapp/src/common/sps_runtime_config.h` | Helper đọc env/config path cho demo WSL và runtime nhúng |
-| `linuxapp/src/interfaces/*.xml` | Hợp đồng D-Bus, từ đó Qt sinh adaptor/proxy bằng CMake |
+| `linuxapp/src/common/sps_service_base.*` | Base class that registers the service/object on D-Bus and manages its lifecycle |
+| `linuxapp/src/common/sps_constants.h` | Service/path/interface names, UART constants, OTA constants |
+| `linuxapp/src/common/sps_device_models.h` | Models `Device`, `Room`, `Lecturer`, `Scenario`, `UartFrame`, `MqttMessage` |
+| `linuxapp/src/common/sps_logger.h` | Singleton logger that writes logs per component |
+| `linuxapp/src/common/sps_runtime_config.h` | Helpers that read env variables and config paths for the WSL demo and the embedded runtime |
+| `linuxapp/src/interfaces/*.xml` | D-Bus contracts. CMake uses them to generate Qt adaptors and proxies |
 
-## 4. Các luồng xử lý chính
+## 4. Main flows
 
-### RFID mở khóa bục giảng
+### Unlocking the podium with RFID
 
 ```text
-Lecturer quẹt thẻ
--> svcAuthentication đọc RFID
--> kiểm tra lecturer database cục bộ
--> phát AuthStatusChanged/LecturerAuthenticated qua D-Bus
--> appHmi chuyển từ lock screen sang dashboard
+Lecturer taps a card
+-> svcAuthentication reads the RFID
+-> checks the local lecturer database
+-> emits AuthStatusChanged/LecturerAuthenticated over D-Bus
+-> appHmi switches from the lock screen to the dashboard
 ```
 
-Trong code hiện tại, `svcAuthentication` đọc `/opt/sps/config/lecturers.json` và có dữ liệu demo fallback khi file chưa tồn tại. Thiết kế mục tiêu của dự án là chuyển lớp dữ liệu cục bộ này sang SQLite ở chế độ WAL để vẫn đọc được khi service đồng bộ dữ liệu đang ghi.
+In the current code, `svcAuthentication` reads `/opt/sps/config/lecturers.json` and falls back to demo data when the file does not exist. The target design moves this local data layer to SQLite in WAL mode, so it can still be read while the sync service is writing.
 
-### Giảng viên điều khiển thiết bị tại phòng
+### Lecturer controls devices in the room
 
 ```text
 appHmi
--> svcAutoEngine ExecuteScenario hoặc ControlDevice
+-> svcAutoEngine ExecuteScenario or ControlDevice
 -> svcProtocolRouter SendCommand
--> UART frame sang STM32
--> MCU điều khiển relay/cảm biến
--> ACK/NACK hoặc status quay lại qua UART
--> D-Bus signal cập nhật HMI/service khác
+-> UART frame to the STM32
+-> MCU drives relays/sensors
+-> ACK/NACK or status comes back over UART
+-> D-Bus signal updates the HMI and other services
 ```
 
-`svcAutoEngine` hiện đã load scenario từ `/opt/sps/config/scenarios.json` và có scenario demo fallback. Lệnh cuối cùng được map sang UART command như `LIGHT_CONTROL`, `PROJECTOR_CONTROL`, `AC_CONTROL`.
+`svcAutoEngine` loads scenarios from `/opt/sps/config/scenarios.json` and has demo scenarios as a fallback. Each final command maps to a UART command such as `LIGHT_CONTROL`, `PROJECTOR_CONTROL` or `AC_CONTROL`.
 
-### IT Admin điều khiển từ server
+### IT admin controls a room from the server
 
 ```text
 Dashboard/API server
 -> REST API /api/rooms/{roomId}/...
 -> MQTT topic sps/{room}/cmd/...
--> svcNetworkManager nhận message
--> phát command nội bộ hoặc gọi service liên quan
--> router/engine điều khiển thiết bị
--> publish trạng thái/event ngược lại MQTT
+-> svcNetworkManager receives the message
+-> emits an internal command or calls the related service
+-> router/engine drives the devices
+-> state/events are published back over MQTT
 ```
 
-MQTT topic đang được chuẩn hóa trong `mqtt_defines.h`, ví dụ:
+MQTT topics are defined in `mqtt_defines.h`, for example:
 
-| Topic | Ý nghĩa |
+| Topic | Meaning |
 | --- | --- |
-| `sps/{RoomID}/status/devices` | Snapshot trạng thái thiết bị |
-| `sps/{RoomID}/status/connection` | Heartbeat/LWT kết nối |
-| `sps/{RoomID}/event/auth` | Sự kiện xác thực |
-| `sps/{RoomID}/event/ota` | Tiến độ OTA |
-| `sps/{RoomID}/cmd/projector` | Lệnh máy chiếu |
-| `sps/{RoomID}/cmd/relay` | Lệnh relay/đèn/rèm |
-| `sps/{RoomID}/cmd/ac` | Lệnh điều hòa |
-| `sps/{RoomID}/cmd/sync` | Đồng bộ lecturer/config |
-| `sps/{RoomID}/cmd/ota` | Kích hoạt OTA |
+| `sps/{RoomID}/status/devices` | Device state snapshot |
+| `sps/{RoomID}/status/connection` | Connection heartbeat/LWT |
+| `sps/{RoomID}/event/auth` | Authentication events |
+| `sps/{RoomID}/event/ota` | OTA progress |
+| `sps/{RoomID}/cmd/projector` | Projector commands |
+| `sps/{RoomID}/cmd/relay` | Relay/light/curtain commands |
+| `sps/{RoomID}/cmd/ac` | Air conditioner commands |
+| `sps/{RoomID}/cmd/sync` | Lecturer/config sync |
+| `sps/{RoomID}/cmd/ota` | Start OTA |
 
-Ở phía server, `mqttWorker` subscribe `sps/+/event/#` và `sps/+/status/#` để ghi event/status vào PostgreSQL, đồng thời các API điều khiển sẽ publish lệnh về topic `sps/{roomId}/cmd/{commandType}`.
+On the server side, `mqttWorker` subscribes to `sps/+/event/#` and `sps/+/status/#` and stores events and status in PostgreSQL. The control APIs publish commands to `sps/{roomId}/cmd/{commandType}`.
 
 ### Dual OTA
 
 ```text
-Server gửi URL + checksum
--> svcOtaManager tải package bằng HTTP
--> verify SHA-256 nếu có checksum
--> nếu là MCU firmware: gọi svcProtocolRouter StartOTA/SendOTAChunk/EndOTA
--> nếu là Linux app: stop service, backup binary, replace binary, start service
--> phát UpdateProgress/UpdateCompleted qua D-Bus
+Server sends URL + checksum
+-> svcOtaManager downloads the package over HTTP
+-> verifies SHA-256 if a checksum is given
+-> MCU firmware: calls svcProtocolRouter StartOTA/SendOTAChunk/EndOTA
+-> Linux app: stop service, back up binary, replace binary, start service
+-> emits UpdateProgress/UpdateCompleted over D-Bus
 ```
 
-Các binary runtime mục tiêu nằm ở `/opt/sps/bin`, file tải tạm ở `/opt/sps/updates`, version ở `/opt/sps/config/version.json`.
+Runtime binaries go in `/opt/sps/bin`, downloads in `/opt/sps/updates`, and the version file is `/opt/sps/config/version.json`.
 
-## 5. Giao thức nội bộ
+## 5. Internal protocols
 
 ### D-Bus
 
-D-Bus là xương sống IPC giữa các tiến trình trên Pi. Contract chính nằm trong `linuxapp/src/interfaces/*.xml`; các service C++ đăng ký cùng service name và object path tương ứng.
+D-Bus is the IPC backbone between processes on the Pi. The contracts are in `linuxapp/src/interfaces/*.xml`. Each C++ service registers the matching service name and object path.
 
-| Service | Object path | Interface | Vai trò |
+| Service | Object path | Interface | Role |
 | --- | --- | --- | --- |
-| `com.sps.auth` | `/com/sps/auth` | `com.sps.auth` | Xác thực RFID, lock/unlock HMI |
-| `com.sps.engine` | `/com/sps/engine` | `com.sps.engine` | Chạy scenario và điều phối command |
-| `com.sps.router` | `/com/sps/router` | `com.sps.router` | Bridge D-Bus sang UART MCU |
+| `com.sps.auth` | `/com/sps/auth` | `com.sps.auth` | RFID authentication, HMI lock/unlock |
+| `com.sps.engine` | `/com/sps/engine` | `com.sps.engine` | Runs scenarios and dispatches commands |
+| `com.sps.router` | `/com/sps/router` | `com.sps.router` | Bridge from D-Bus to the MCU UART |
 | `com.sps.netmgr` | `/com/sps/netmgr` | `com.sps.netmgr` | MQTT, network status, Wake-on-LAN |
-| `com.sps.otamanager` | `/com/sps/otamanager` | `com.sps.otamanager` | Điều phối OTA MCU firmware và Linux app |
+| `com.sps.otamanager` | `/com/sps/otamanager` | `com.sps.otamanager` | Coordinates OTA for MCU firmware and the Linux app |
 
-Các method/signal chính theo XML:
+Main methods and signals, from the XML:
 
 | Interface | Methods | Signals |
 | --- | --- | --- |
@@ -201,56 +203,56 @@ Các method/signal chính theo XML:
 | `com.sps.netmgr` | `GetNetworkStatus() -> s`, `GetMqttStatus() -> s`, `PublishEvent(s,ay,i) -> b`, `GetRoomId() -> s`, `SetRoomId(s) -> b`, `SendWakeOnLAN(s,s) -> b`, `SyncLecturerList() -> b`, `GetConnectionDetails() -> s,s,s`, `RequestOTAUpdate(s) -> b`, `IsPcControlEnabled() -> b`, `GetPcMacAddress() -> s` | `NetworkConnected(s)`, `NetworkDisconnected(s)`, `MqttConnected()`, `MqttDisconnected(s)`, `MqttMessageReceived(s,ay)`, `CommandReceived(s,ay)`, `LecturerListUpdated(i)`, `OTAUpdateAvailable(s,s)` |
 | `com.sps.otamanager` | `GetOtaStatus() -> s`, `StartMcuFirmwareUpdate(s,s) -> b`, `StartAppServiceUpdate(s,s,s) -> b`, `StartFullUpdate(s,s,s,s) -> b`, `GetUpdateProgress() -> i`, `GetCurrentVersion() -> s`, `CancelUpdate() -> b` | `UpdateStatusChanged(s)`, `UpdateProgress(i,s)`, `UpdateCompleted(b,s)`, `McuFirmwareUpdateRequired(s,s)` |
 
-Ghi chú kiểu D-Bus: `s` là string, `b` boolean, `i` int32, `u` uint32, `q` uint16, `y` byte, `x` int64, `ay` byte array, `as` string array.
+D-Bus type codes: `s` string, `b` boolean, `i` int32, `u` uint32, `q` uint16, `y` byte, `x` int64, `ay` byte array, `as` string array.
 
-`svcNetworkManager` hiện còn một số method compatibility trong header C++ chưa được ghi vào XML: `ConnectToMqtt`, `DisconnectFromMqtt`, `PublishDeviceStatus`, overload `PublishEvent(roomId,eventType,eventJson)` và `SendWoL`. Nếu dùng Qt generated proxy từ XML thì cần đồng bộ các method này vào `com.sps.netmgr.xml`.
+`svcNetworkManager` still has a few compatibility methods in its C++ header that are not in the XML: `ConnectToMqtt`, `DisconnectFromMqtt`, `PublishDeviceStatus`, the `PublishEvent(roomId,eventType,eventJson)` overload and `SendWoL`. To use a Qt proxy generated from the XML, add these methods to `com.sps.netmgr.xml`.
 
-### UART SBC-MCU
+### UART between SBC and MCU
 
-Frame UART giữa Raspberry Pi và STM32:
+UART frame between the Raspberry Pi and the STM32:
 
 ```text
 [0xAA][0x55][Length][CmdId][SeqId][Payload...][CRC16 low][CRC16 high]
 ```
 
-Thông số hiện tại:
+Current settings:
 
-| Thuộc tính | Giá trị |
+| Property | Value |
 | --- | --- |
-| Baudrate | `115200` |
+| Baud rate | `115200` |
 | Serial format | `8N1`, parity `None`, flow control `None` |
-| Port mặc định trên Pi | `/dev/ttyS0`, override bằng `SPS_UART_PORT` |
-| `Length` | Số byte payload, không tính header/cmd/seq/crc |
-| `SeqId` | Transaction sequence ID, tăng dần ở `svcProtocolRouter` để match ACK/NACK |
+| Default port on the Pi | `/dev/ttyS0`, override with `SPS_UART_PORT` |
+| `Length` | Number of payload bytes, not counting header/cmd/seq/crc |
+| `SeqId` | Transaction sequence ID, incremented in `svcProtocolRouter` to match ACK/NACK |
 | CRC | CRC-16/CCITT, init `0xFFFF`, polynomial `0x1021` |
-| Vùng CRC | `Length + CmdId + SeqId + Payload` |
-| Thứ tự CRC trên wire | Little-endian: low byte trước, high byte sau |
-| Payload tối đa phía linuxapp | `255` bytes |
-| Frame tối thiểu | `7` bytes |
+| CRC coverage | `Length + CmdId + SeqId + Payload` |
+| CRC byte order on the wire | Little-endian: low byte first, then high byte |
+| Max payload on the linuxapp side | `255` bytes |
+| Minimum frame | `7` bytes |
 | OTA chunk | `128` bytes |
 
-Command ID chính:
+Main command IDs:
 
-| Command | Hex | Ý nghĩa |
+| Command | Hex | Meaning |
 | --- | --- | --- |
-| `PING_HEARTBEAT` | `0x10` | Kiểm tra MCU còn sống |
-| `ACK_ALIVE` | `0x11` | MCU ACK command |
-| `NACK_ERROR` | `0x12` | MCU báo lỗi |
-| `LIGHT_CONTROL` | `0x21` | Điều khiển đèn/relay |
-| `CURTAIN_CONTROL` | `0x22` | Điều khiển rèm/màn |
-| `PROJECTOR_CONTROL` | `0x23` | Điều khiển máy chiếu |
-| `AC_CONTROL` | `0x24` | Điều khiển điều hòa |
-| `AC_TEMP_UP` | `0x25` | Tăng nhiệt độ điều hòa một bước |
-| `AC_TEMP_DOWN` | `0x26` | Giảm nhiệt độ điều hòa một bước |
-| `QUERY_RELAY_STATUS` | `0x32` | Đọc trạng thái relay |
-| `PRESENCE_ALERT` | `0x41` | Sự kiện cảm biến hiện diện |
-| `OTA_START`, `OTA_DATA_CHUNK`, `OTA_END` | `0x50`-`0x52` | Nạp firmware MCU |
+| `PING_HEARTBEAT` | `0x10` | Checks that the MCU is alive |
+| `ACK_ALIVE` | `0x11` | MCU acknowledges a command |
+| `NACK_ERROR` | `0x12` | MCU reports an error |
+| `LIGHT_CONTROL` | `0x21` | Light/relay control |
+| `CURTAIN_CONTROL` | `0x22` | Curtain/screen control |
+| `PROJECTOR_CONTROL` | `0x23` | Projector control |
+| `AC_CONTROL` | `0x24` | Air conditioner control |
+| `AC_TEMP_UP` | `0x25` | Raises the AC temperature by one step |
+| `AC_TEMP_DOWN` | `0x26` | Lowers the AC temperature by one step |
+| `QUERY_RELAY_STATUS` | `0x32` | Reads relay state |
+| `PRESENCE_ALERT` | `0x41` | Presence sensor event |
+| `OTA_START`, `OTA_DATA_CHUNK`, `OTA_END` | `0x50`-`0x52` | MCU firmware update |
 
-Payload contract chính:
+Main payload contracts:
 
 | Command | Payload |
 | --- | --- |
-| `PING_HEARTBEAT` | Rỗng |
+| `PING_HEARTBEAT` | Empty |
 | `ACK_ALIVE` | `[originalCmdId][originalSeqId]` |
 | `NACK_ERROR` | `[originalCmdId][originalSeqId][errorCode]` |
 | `LIGHT_CONTROL` | `[lightId][value]`, `value`: `0x00` off, `0x01` on |
@@ -263,120 +265,119 @@ Payload contract chính:
 | `PRESENCE_ALERT` | `[isPresent]`, `0x00` false, non-zero true |
 | `OTA_START` | `[firmwareSize uint32 little-endian]` |
 | `OTA_DATA_CHUNK` | `[chunkNumber uint16 little-endian][128 bytes data]` |
-| `OTA_END` | Rỗng |
+| `OTA_END` | Empty |
 
-Device ID và error code đang dùng:
+Device IDs and error codes in use:
 
-| Nhóm | Giá trị |
+| Group | Values |
 | --- | --- |
 | Light IDs | `LIGHT_PODIUM=0x01`, `LIGHT_CLASS=0x02`, `LIGHT_ALL=0xFF` |
 | Curtain/screen IDs | `CURTAIN=0x01`, `SCREEN=0x02` |
 | AC ID | `AC_ID=0x01` |
 | Error codes | `CRC_ERROR=0x01`, `INVALID_PARAM=0x02`, `UNSUPPORTED_CMD=0x03`, `BUSY=0x04`, `OTA_WRITE_FAILED=0x05`, `TIMEOUT=0x06` |
 
-Nguồn contract phía Linux là `linuxapp/src/common/sps_uart_protocol.h` và `linuxapp/src/services/svcProtocolRouter/uart_frame.*`. File `firmware/sps_protocol.h` hiện vẫn là contract firmware tối giản hơn, chưa có `SeqId`, projector/AC/OTA đầy đủ; khi tích hợp MCU thật cần đồng bộ firmware theo contract Linux ở trên.
+The Linux-side contract lives in `linuxapp/src/common/sps_uart_protocol.h` and `linuxapp/src/services/svcProtocolRouter/uart_frame.*`. `firmware/sps_protocol.h` is still a simpler firmware contract: it has no `SeqId` and does not yet cover all projector, AC and OTA commands. When integrating the real MCU, the firmware must be updated to match the Linux contract above.
 
 ## 6. Backend server
 
-`server/` là stack chạy trên server nội bộ của trường:
+`server/` is the stack that runs on the school's local server:
 
-| Container | Công nghệ | Vai trò |
+| Container | Technology | Role |
 | --- | --- | --- |
-| `sps-db` | PostgreSQL 16 | Master DB cho lecturer, room, device, event |
-| `sps-mqtt` | Eclipse Mosquitto | Broker MQTT cho telemetry/command |
-| `sps-api` | Node.js/Express | REST API, dashboard web, MQTT worker và điểm phát OTA package |
+| `sps-db` | PostgreSQL 16 | Master DB for lecturers, rooms, devices and events |
+| `sps-mqtt` | Eclipse Mosquitto | MQTT broker for telemetry and commands |
+| `sps-api` | Node.js/Express | REST API, web dashboard, MQTT worker and OTA package server |
 
-Server hiện đã có schema PostgreSQL tối thiểu và tự khởi tạo khi API start:
+The server has a minimal PostgreSQL schema that is created when the API starts:
 
-| Bảng | Nội dung |
+| Table | Contents |
 | --- | --- |
-| `lecturers` | Giảng viên, RFID, trạng thái được phép sử dụng |
-| `rooms` | Danh sách phòng demo, tên và vị trí |
-| `devices` | Thiết bị theo phòng, loại thiết bị, trạng thái, metadata như kênh relay |
-| `events` | Event/status nhận từ MQTT để dashboard hoặc API đọc lại về sau |
+| `lecturers` | Lecturers, RFID, whether they are authorized |
+| `rooms` | Demo rooms, names and locations |
+| `devices` | Devices per room, device type, state, metadata such as relay channel |
+| `events` | Events and status received over MQTT, for the dashboard or API to read later |
 
-Các module chính:
+Main modules:
 
-| File | Vai trò |
+| File | Role |
 | --- | --- |
-| `server/src/server.js` | Express app, REST API, serve dashboard ở `/`, serve OTA static ở `/ota` |
-| `server/src/db.js` | Tạo schema, seed phòng/thiết bị demo, CRUD lecturer, room/device query |
-| `server/src/mqttWorker.js` | Kết nối Mosquitto, ghi event/status vào DB, publish command/sync/OTA |
-| `server/webdashboard/public/index.html` | Dashboard quản trị phòng, thiết bị, giảng viên và OTA qua API chính |
-| `server/webdashboard/server.js` | Prototype dashboard độc lập dùng JSON local, giữ lại để tham khảo/demo cũ |
+| `server/src/server.js` | Express app, REST API, serves the dashboard at `/` and OTA files at `/ota` |
+| `server/src/db.js` | Creates the schema, seeds demo rooms/devices, lecturer CRUD, room/device queries |
+| `server/src/mqttWorker.js` | Connects to Mosquitto, stores events/status in the DB, publishes command/sync/OTA messages |
+| `server/webdashboard/public/index.html` | Admin dashboard for rooms, devices, lecturers and OTA, using the main API |
 
-REST API chính:
+Main REST API:
 
-| Endpoint | Vai trò |
+| Endpoint | Role |
 | --- | --- |
-| `GET /health` | Trạng thái API, PostgreSQL và MQTT |
-| `GET /api/lecturers` | Danh sách giảng viên |
-| `POST /api/lecturers` | Thêm/cập nhật giảng viên với `id`, `name`, `rfid` |
-| `PUT /api/lecturers/:lecturerId` | Cập nhật giảng viên |
-| `DELETE /api/lecturers/:lecturerId` | Xóa giảng viên |
-| `GET /api/rooms` | Danh sách phòng và số thiết bị đang bật |
-| `GET /api/overview` | Tổng quan IT Admin cho PCD, runtime MQTT, RFID sync, OTA và lỗi gần nhất |
-| `GET /api/events?roomId=&limit=` | Danh sách event/audit gần nhất từ bảng events |
-| `GET /api/rooms/:roomId/config` | Cấu hình phòng kèm danh sách thiết bị |
-| `GET /api/rooms/:roomId/devices` | Danh sách thiết bị trong phòng |
-| `POST /api/rooms/:roomId/commands` | Publish command tùy ý qua MQTT |
-| `POST /api/rooms/:roomId/devices/:deviceId/control` | Gửi remote intervention command, ghi audit, chờ status event xác nhận trạng thái vật lý |
-| `POST /api/rooms/sync` | Gửi danh sách lecturer hiện tại xuống toàn bộ PCD |
-| `POST /api/rooms/:roomId/sync` | Gửi danh sách lecturer hiện tại xuống PCD |
-| `GET /api/ota` | Liệt kê file OTA trong `OTA_DIR` |
-| `POST /api/rooms/:roomId/ota` | Publish lệnh OTA gồm `version`, `url`, `checksum` |
-| `GET /ota/:file` | Tải package OTA qua HTTP |
+| `GET /health` | Status of the API, PostgreSQL and MQTT |
+| `GET /api/lecturers` | List of lecturers |
+| `POST /api/lecturers` | Adds or updates a lecturer with `id`, `name`, `rfid` |
+| `PUT /api/lecturers/:lecturerId` | Updates a lecturer |
+| `DELETE /api/lecturers/:lecturerId` | Deletes a lecturer |
+| `GET /api/rooms` | List of rooms and the number of devices switched on |
+| `GET /api/overview` | IT admin overview: PCDs, MQTT runtime, RFID sync, OTA and latest errors |
+| `GET /api/events?roomId=&limit=` | Latest events/audit entries from the events table |
+| `GET /api/rooms/:roomId/config` | Room configuration with its device list |
+| `GET /api/rooms/:roomId/devices` | Devices in a room |
+| `POST /api/rooms/:roomId/commands` | Publishes an arbitrary command over MQTT |
+| `POST /api/rooms/:roomId/devices/:deviceId/control` | Sends a remote intervention command, writes an audit entry, waits for a status event to confirm the physical state |
+| `POST /api/rooms/sync` | Sends the current lecturer list to every PCD |
+| `POST /api/rooms/:roomId/sync` | Sends the current lecturer list to one PCD |
+| `GET /api/ota` | Lists OTA files in `OTA_DIR` |
+| `POST /api/rooms/:roomId/ota` | Publishes an OTA command with `version`, `url`, `checksum` |
+| `GET /ota/:file` | Downloads an OTA package over HTTP |
 
-## 7. Firmware STM32
+## 7. STM32 firmware
 
-`firmware/` chứa contract và header cho firmware STM32F4:
+`firmware/` holds the contract and headers for the STM32F4 firmware:
 
-| File | Vai trò |
+| File | Role |
 | --- | --- |
-| `sps_protocol.h` | Parser state machine, frame format, ACK/NACK, error code |
-| `command_dispatcher.h` | API nhận frame đã parse để dispatch command |
-| `relay_service.h` | Device/action/status cho relay đèn, rèm, màn |
-| `main.h`, `gpio.h`, `usart.h` | STM32 HAL/LL pin và peripheral declarations |
-| `FreeRTOSConfig.h` | Cấu hình FreeRTOS |
+| `sps_protocol.h` | Parser state machine, frame format, ACK/NACK, error codes |
+| `command_dispatcher.h` | API that takes a parsed frame and dispatches the command |
+| `relay_service.h` | Device/action/status for light, curtain and screen relays |
+| `main.h`, `gpio.h`, `usart.h` | STM32 HAL/LL pin and peripheral declarations |
+| `FreeRTOSConfig.h` | FreeRTOS configuration |
 
-Firmware nhận frame từ `svcProtocolRouter`, thực thi trên relay/cảm biến, rồi gửi ACK/NACK hoặc trạng thái ngược lại.
+The firmware receives frames from `svcProtocolRouter`, acts on relays and sensors, and sends back ACK/NACK or state.
 
-## 8. Build và chạy nhanh
+## 8. Build and quick start
 
-### Linux app native build
+### Native build of the Linux app
 
-Trên Ubuntu/Debian:
+On Ubuntu/Debian:
 
 ```bash
 cd linuxapp
 ./scripts/setup_dev_env.sh --build
 ```
 
-Hoặc build thủ công:
+Or build by hand:
 
 ```bash
 cmake -S linuxapp -B linuxapp/build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build linuxapp/build --parallel
 ```
 
-Các executable được sinh vào `linuxapp/build/bin/`.
+The executables are written to `linuxapp/build/bin/`.
 
-### Demo WSL khi không có Raspberry Pi
+### WSL demo without a Raspberry Pi
 
-Build linuxapp trước:
+Build linuxapp first:
 
 ```bash
 cmake -S linuxapp -B linuxapp/build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build linuxapp/build --parallel
 ```
 
-Chạy toàn bộ service trong một D-Bus session tạm:
+Run all services in a temporary D-Bus session:
 
 ```bash
 bash linuxapp/scripts/run_wsl_demo.sh --no-hmi
 ```
 
-Bỏ `--no-hmi` nếu muốn mở luôn giao diện Qt/QML. Mặc định script sẽ mở một tmux dashboard gồm 6 pane log nhỏ và 1 pane để thao tác lệnh demo. Trong pane command có sẵn:
+Drop `--no-hmi` to also open the Qt/QML interface. By default the script opens a tmux dashboard with 6 small log panes and 1 pane for demo commands. The command pane provides:
 
 ```bash
 fake-rfid RFID001
@@ -385,39 +386,39 @@ router-status
 stop-demo
 ```
 
-Nếu cần chạy kiểu terminal cũ, thêm `--no-tmux`.
+Add `--no-tmux` to run in a plain terminal instead.
 
-Script mặc định dùng:
+Defaults used by the script:
 
-| Biến môi trường | Mặc định | Ý nghĩa |
+| Environment variable | Default | Meaning |
 | --- | --- | --- |
-| `SPS_CONFIG_DIR` | `linuxapp/config/demo` | Config demo cho lecturer/scenario/network |
-| `SPS_LOG_DIR` | `./logs` | Nơi ghi log runtime |
-| `SPS_UART_PORT` | `/dev/ttyUSB0` | USB-TTL nối MCU |
-| `SPS_ENABLE_PC_CONTROL` | `0` | Tắt WoL trong demo WSL |
-| `SPS_PC_MAC` | rỗng | MAC máy tính phòng học khi bật WoL |
-| `SPS_TMUX_SESSION` | `sps-wsl-demo` | Tên tmux session dashboard |
+| `SPS_CONFIG_DIR` | `linuxapp/config/demo` | Demo config for lecturers, scenarios and network |
+| `SPS_LOG_DIR` | `./logs` | Runtime log folder |
+| `SPS_UART_PORT` | `/dev/ttyUSB0` | USB-TTL adapter connected to the MCU |
+| `SPS_ENABLE_PC_CONTROL` | `0` | Wake-on-LAN off in the WSL demo |
+| `SPS_PC_MAC` | empty | MAC address of the classroom PC when WoL is on |
+| `SPS_TMUX_SESSION` | `sps-wsl-demo` | Name of the tmux dashboard session |
 
-Fake một lần quẹt RFID từ terminal khác bằng địa chỉ D-Bus mà script in ra:
+To fake one RFID tap from another terminal, use the D-Bus address the script prints:
 
 ```bash
 DBUS_SYSTEM_BUS_ADDRESS='<copy-from-run-script>' \
 python3 linuxapp/scripts/fake_rfid_auth.py --uid RFID001
 ```
 
-Hoặc dùng fallback `qdbus` trong cùng D-Bus session:
+Or use `qdbus` in the same D-Bus session:
 
 ```bash
 qdbus --system com.sps.auth /com/sps/auth com.sps.auth.UnlockScreen RFID001
 ```
 
-Theo dõi log:
+Follow the logs:
 
 ```bash
 bash linuxapp/scripts/tail_sps_logs.sh
 ```
 
-Muốn bật lại Wake-on-LAN khi phần cứng sẵn sàng:
+To turn Wake-on-LAN back on when the hardware is ready:
 
 ```bash
 SPS_ENABLE_PC_CONTROL=1 SPS_PC_MAC='aa:bb:cc:dd:ee:ff' bash linuxapp/scripts/run_wsl_demo.sh
@@ -430,7 +431,7 @@ cd server
 docker compose up --build
 ```
 
-Sau khi chạy:
+Once it is running:
 
 | Service | Port |
 | --- | --- |
@@ -444,13 +445,13 @@ Health check:
 curl http://localhost:3000/health
 ```
 
-Dashboard web chạy cùng API tại:
+The web dashboard is served by the API at:
 
 ```text
 http://localhost:3000/
 ```
 
-Một số lệnh API nhanh:
+A few quick API calls:
 
 ```bash
 curl http://localhost:3000/api/rooms
@@ -463,79 +464,59 @@ curl -X POST http://localhost:3000/api/rooms/room101/devices/room101-device-a/co
   -d '{"state":"on"}'
 ```
 
-Biến môi trường server thường dùng:
+Common server environment variables:
 
-| Biến | Mặc định | Ý nghĩa |
+| Variable | Default | Meaning |
 | --- | --- | --- |
-| `PORT` | `3000` | Port HTTP API/dashboard |
-| `DB_HOST`, `DB_PORT` | `localhost`, `5432` | Địa chỉ PostgreSQL khi chạy ngoài Docker |
-| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `sps`, `sps_secret`, `sps_db` | Thông tin database |
-| `MQTT_HOST`, `MQTT_PORT` | `localhost`, `1883` | Broker MQTT |
-| `OTA_DIR` | `server/ota` | Thư mục chứa file OTA để serve qua `/ota` |
-| `DASHBOARD_DIR` | `server/webdashboard/public` | Static dashboard được Express serve |
+| `PORT` | `3000` | HTTP port for the API and dashboard |
+| `DB_HOST`, `DB_PORT` | `localhost`, `5432` | PostgreSQL address when running outside Docker |
+| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `sps`, `sps_secret`, `sps_db` | Database credentials (development defaults) |
+| `MQTT_HOST`, `MQTT_PORT` | `localhost`, `1883` | MQTT broker |
+| `OTA_DIR` | `server/ota` | Folder of OTA files served at `/ota` |
+| `DASHBOARD_DIR` | `server/webdashboard/public` | Static dashboard served by Express |
 
-Từ thư mục gốc repo, giả lập nhiều PCD gửi event/status lên MQTT:
+The team also used a device simulator (`tools/device-simulator.py`, which fakes several PCDs over MQTT) and an integration test CLI (`tests/integration/sps_integration_tester.py`, which checks the D-Bus, MQTT and UART flows end to end). Neither is included in this repository.
 
-```bash
-pip install paho-mqtt
-python tools/device-simulator.py --count 3 --broker localhost --port 1883 --prefix room --interval 5
-```
+## 9. Current status of the code
 
-### Integration test CLI
+Done:
 
-```bash
-pip install -r tests/requirements.txt
-python tests/integration/sps_integration_tester.py list
-python tests/integration/sps_integration_tester.py run TC-01
-python tests/integration/sps_integration_tester.py run --all
-```
+- CMake build for the 6 main executables in `linuxapp/`.
+- D-Bus XML interfaces for auth, engine, router, network and OTA.
+- UART frame builder/parser with CRC-16, receive buffer and a retrying command queue.
+- Fullscreen Qt/QML HMI kiosk with a lock screen and a basic control dashboard.
+- OTA manager that downloads files, checks checksums, flashes the MCU through the router and replaces service binaries.
+- `svcNetworkManager` with a basic TCP MQTT client, topic pub/sub, heartbeat/LWT, and Wake-on-LAN that can be switched on or off in config.
+- Docker Compose for PostgreSQL, Mosquitto and the Node API/dashboard.
+- Backend with a minimal PostgreSQL schema, REST API for lecturers/rooms/devices, MQTT worker and OTA static file server.
+- Static web dashboard served directly by the API at `/`.
 
-Các test này giả lập/kiểm tra các luồng D-Bus, MQTT và UART ở mức tích hợp. Muốn test pass đầy đủ cần các service SPS đang chạy trên D-Bus system bus.
+Still scaffolding or unfinished:
 
-## 9. Hiện trạng quan trọng trong mã nguồn
+- `svcAuthentication` uses demo JSON instead of SQLite WAL.
+- The MQTT client in `linuxapp` is a minimal implementation on `QTcpSocket`. It needs more testing against a real broker, long-term reconnects, QoS, edge cases and security.
+- The backend has no dashboard login/session, admin roles, migration framework, event history API or realtime dashboard yet.
+- `appHmi` still has a demo login/fake RFID flow for WSL. It needs to be tested again on the real touch screen.
+- `firmware/` is mostly headers and contracts. The full `.c` sources are not in the repository.
+- The Buildroot config is named `sps_pi_3_64_defconfig`. If the final target is a Raspberry Pi 4, the defconfig, kernel DTS and firmware packages need to be checked.
 
-Những điểm đã có:
+## 10. Team workflow
 
-- CMake build cho 6 executable chính của `linuxapp/`.
-- D-Bus XML interface cho auth, engine, router, network, OTA.
-- UART frame builder/parser với CRC-16, receive buffer và retry command queue.
-- Qt/QML HMI fullscreen kiosk, có màn hình khóa và dashboard điều khiển cơ bản.
-- OTA manager có flow tải file, checksum, flash MCU qua router và thay binary service.
-- `svcNetworkManager` có MQTT client TCP cơ bản, topic pub/sub, heartbeat/LWT và Wake-on-LAN có thể bật/tắt bằng config.
-- Docker Compose cho PostgreSQL, Mosquitto và Node API/dashboard.
-- Backend có schema PostgreSQL tối thiểu, REST API quản lý lecturer/room/device, MQTT worker và OTA static file server.
-- Web dashboard static được serve trực tiếp từ API ở `/`.
-- Tool `tools/device-simulator.py` để tạo nhiều PCD giả lập qua MQTT.
-- Integration tester CLI mô tả các kịch bản end-to-end.
+- Develop new features on their own branch, for example `feature/ir_task`.
+- Once the code builds and small bugs are fixed, open a merge request into `develop`.
+- When the web, firmware, Linux app and docs are stable, merge `develop` into `main` for a release.
 
-Những điểm còn là scaffold hoặc cần hoàn thiện:
+## 11. Project documents
 
-- `svcAuthentication` đang dùng JSON demo thay vì SQLite WAL.
-- MQTT client phía `linuxapp` đang là implementation tối thiểu trên `QTcpSocket`, cần test thêm với broker thật, reconnect dài hạn, QoS/edge case và bảo mật.
-- Backend chưa có auth/session cho dashboard, phân quyền admin, migration framework, API đọc event lịch sử và realtime dashboard.
-- `appHmi` còn luồng demo login/fake RFID phục vụ WSL; cần kiểm thử lại trên màn hình cảm ứng thật.
-- `firmware/` hiện chủ yếu là header/contract, chưa thấy đầy đủ source `.c` trong repo.
-- Buildroot config hiện có tên `sps_pi_3_64_defconfig`; nếu target cuối là Raspberry Pi 4 cần kiểm tra lại defconfig, kernel DTS và firmware package tương ứng.
+`project-docs/` holds the team's documents, with the same folder layout as the team's Google Drive. Most documents are in Vietnamese.
 
-## 10. Quy ước làm việc nhóm
-
-- Tính năng mới nên phát triển trên nhánh riêng, ví dụ `feature/ir_task`.
-- Khi code đã build được và không còn lỗi vặt, tạo merge request vào nhánh `develop`.
-- Khi các phần web, firmware, linux app và docs ổn định, merge `develop` vào `main` để release.
-
-## 11. Tài liệu dự án
-
-Thư mục `project-docs/` chứa toàn bộ tài liệu của nhóm, giữ nguyên cấu trúc thư mục trên Google Drive:
-
-| Thư mục | Nội dung |
+| Folder | Contents |
 |---------|----------|
-| `00. REPORTS - NỘP` | Báo cáo và slide đã nộp: đề cương, tiến độ lần 1, cuối kỳ |
-| `02. PRESENTATION - PRIVATE` | Slide đề cương, tiến độ 1 và giữa kỳ |
-| `10. RESEARCHES` | Tìm hiểu thiết bị, giao thức (ESP-NOW, HUB75), OTA, cách xác thực trạng thái thiết bị |
-| `30. NOTES` | Biên bản họp, ý tưởng, ghi chú |
-| `40. USE CASE ANALYSIS` | Use case diagram và đặc tả use case |
-| `50. SYSTEM REQUIREMENT ANALYSIS` | Đặc tả yêu cầu hệ thống (SyRS) và các luồng chính |
-| `60. DESIGN` | Thiết kế web dashboard, kiến trúc hệ thống, phần cứng (schematic), firmware, phần mềm, mạng |
-| `70. TEST` | Kế hoạch và tổng hợp kiểm thử tích hợp |
-
-Hai file video (`*.mp4`) lưu bằng Git LFS. Khi clone, chạy `git lfs install` trước để tải được video.
+| `00. REPORTS - NỘP` | Submitted reports and slides: proposal, first progress report, final report |
+| `02. PRESENTATION - PRIVATE` | Slides for the proposal, first progress report and mid-term report |
+| `10. RESEARCHES` | Research on devices, protocols (ESP-NOW, HUB75), OTA, and how to verify device state |
+| `30. NOTES` | Meeting minutes, ideas and notes |
+| `40. USE CASE ANALYSIS` | Use case diagram and use case specifications |
+| `50. SYSTEM REQUIREMENT ANALYSIS` | System requirements specification (SyRS) and the main flows |
+| `60. DESIGN` | Web dashboard, system architecture, hardware (schematic), firmware, software and network design |
+| `70. TEST` | Integration test plan and summary |
